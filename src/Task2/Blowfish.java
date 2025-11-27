@@ -1,6 +1,6 @@
 package Task2;
 
-public class Blowfish extends Fish {
+public class Blowfish extends Fish implements AnimalBehavior,AnimalMove {
     public boolean isPoisonous;
 
 
@@ -33,6 +33,16 @@ public class Blowfish extends Fish {
 
     public void inflate() {
         System.out.println(name + " is inflating to defends");
+    }
+
+    @Override
+    public void sleep() {
+        System.out.println(name + " the blowfish is resting in  ocean");
+    }
+
+    @Override
+    public void move() {
+        System.out.println(name + "Blowfish swim");
     }
 
     public boolean getIsPoisonous() {

@@ -1,0 +1,16 @@
+ANSWERS TO QUESTIONS:
+1. Which method we have to override?
+   - salaryToPay_Sonin_73380 (normal interface method)
+
+2. Which we cannot override?
+   - shouldReceiveBonus_Sonin_73380 (static method)
+
+3. Which we can but don't have to?
+   - salaryForOvertime_Sonin_73380 (default method)
+
+4. How to call static method?
+   - Salary.shouldReceiveBonus_Sonin_73380(yearsOfExperience)
+
+5. What behave our default method?
+   - It provides a default implementation that calculates overtime pay
+   - at 1.5 times the regular rate. Classes can use it as-is or override it.

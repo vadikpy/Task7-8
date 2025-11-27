@@ -1,11 +1,9 @@
 package Task2;
 
-
 public class Main {
     public static void main(String[] args) {
 
         Animal[] animals = new Animal[6];
-
 
         animals[0] = new Dog("Sharik", 7, 15, "Grey", "Pitbull");
         animals[1] = new Dog("Nice", "Golden Retriever");
@@ -15,28 +13,49 @@ public class Main {
         animals[5] = new Blowfish("Bubble", false);
 
 
-        System.out.println("-Animal Information-\n");
-
-        for (int i = 0; i < animals.length; i++) {
-            System.out.println("Animal №" + (i + 1) + ":");
-            System.out.println(animals[i].toString());
-            System.out.println("Voice: " + animals[i].getVoice());
-            animals[i].eat();
 
 
-            if (animals[i] instanceof Dog) {
+        System.out.println("AnimalBehavior Interface (sleep method)");
+        AnimalBehavior[] behaviorAnimals = new AnimalBehavior[3];
+        behaviorAnimals[0] = new Dog("Sharik", "Pitbull");
+        behaviorAnimals[1] = new Pigeon("Dove", "White Dove");
+        behaviorAnimals[2] = new Blowfish("Spike", true);
 
-                ((Dog) animals[i]).bark();
+        for (int i = 0; i < behaviorAnimals.length; i++) {
+            behaviorAnimals[i].sleep();
+        }
 
+        System.out.println();
+
+
+        System.out.println("AnimalMove Interface (move method)");
+        for (Animal animal : animals) {
+            if (animal instanceof AnimalMove) {
+                ((AnimalMove) animal).move();
             }
-            else if (animals[i] instanceof Pigeon) {
+        }
 
-                ((Pigeon) animals[i]).fly();
-                ((Pigeon) animals[i]).coo();
+        System.out.println();
+
+        System.out.println("AnimalName Interface (static name method)");
+        for (Animal animal : animals) {
+            AnimalName.name(animal.getName());
+        }
+
+        System.out.println();
+
+        System.out.println("Combined Demo");
+        for (Animal animal : animals) {
+            System.out.println(animal.toString());
+            System.out.println("Voice: " + animal.getVoice());
+            animal.eat();
+
+            if (animal instanceof AnimalBehavior) {
+                ((AnimalBehavior) animal).sleep();
             }
-            else if (animals[i] instanceof Blowfish) {
 
-                ((Blowfish) animals[i]).inflate();
+            if (animal instanceof AnimalMove) {
+                ((AnimalMove) animal).move();
             }
 
             System.out.println();

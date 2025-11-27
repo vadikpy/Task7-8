@@ -1,6 +1,6 @@
 package Task2;
 
-public class Mammal extends Animal {
+public abstract class Mammal extends Animal {
     public String furColor;
 
 
@@ -38,6 +38,8 @@ public class Mammal extends Animal {
     public void setFurColor(String furColor) {
         this.furColor = furColor;
     }
+
+    public abstract void move();
 
     @Override
     public String toString() {

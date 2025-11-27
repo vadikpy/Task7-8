@@ -1,6 +1,6 @@
 package Task2;
 
-public class Dog extends Mammal {
+public class Dog extends Mammal implements AnimalBehavior, AnimalMove {
     public String breed;
 
 
@@ -34,6 +34,19 @@ public class Dog extends Mammal {
     public void bark() {
         System.out.println(name + " is barking loud");
     }
+
+    @Override
+    public void sleep() {
+        System.out.println(name + " the dog is sleeping in its bed");
+    }
+
+
+    @Override
+    public void move() {
+        System.out.println("Dog run");
+    }
+
+
 
     public String getBreed() {
         return breed;

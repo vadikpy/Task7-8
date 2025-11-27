@@ -1,6 +1,6 @@
 package Task2;
 
-public class Pigeon extends Bird {
+public class Pigeon extends Bird implements AnimalBehavior, AnimalMove {
     public String species;
 
 
@@ -33,6 +33,16 @@ public class Pigeon extends Bird {
 
     public void coo() {
         System.out.println(name + " is cooing softly");
+    }
+
+    @Override
+    public void sleep() {
+        System.out.println(name + " the pigeon is sleeping on bench");
+    }
+
+    @Override
+    public void move() {
+        System.out.println("Pigeon fly");
     }
 
     public String getSpecies() {
